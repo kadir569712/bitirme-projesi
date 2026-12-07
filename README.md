@@ -105,7 +105,568 @@ Literatürde akciğer kanseri görüntülerinin sınıflandırılmasında derin 
 | Veri seti | Kaynak ve kullanım izni | Örnek sayısı | Kütüphane ve sürümü |
 | :--- | :--- | :---: | :--- |
 | `mw_lung_dataset` (*MW Lung Dataset*) | ___ | 4.000 (3.200 train, 400 valid, 400 test; her bölümde eşit *Healthy* ve *Tumorous*) | TensorFlow (`___`) |
+# Veri Kod Analizi
+from google.colab import drive
+drive.mount('/content/drive')
 
+# Dosyaları Colab'in yeni hafızasına tekrar çıkartıyoruz
+!unzip -q -o "/content/drive/MyDrive/Akciger_Kanseri_Projesi/mw_lung_dataset.zip" -d "/content"
+
+import cv2
+import numpy as np
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+import matplotlib.pyplot as plt
+
+def tibbi_filtre(img):
+    # Görüntüyü 0-255 formatına al
+    img = np.array(img, dtype=np.uint8)
+
+    # 3 kanallı ise griye çevir
+    if len(img.shape) == 3 and img.shape[2] == 3:
+        gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+    else:
+        gray = img
+
+    # 1. Medyan Filtresi
+    denoised = cv2.medianBlur(gray, 5)
+
+    # 2. CLAHE
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
+    enhanced = clahe.apply(denoised)
+
+
+    final_img = cv2.cvtColor(enhanced, cv2.COLOR_GRAY2RGB)
+
+    # Keras için 0-1 aralığına normalize et
+    return final_img.astype(np.float32) / 255.0
+
+
+train_datagen = ImageDataGenerator(
+    preprocessing_function=tibbi_filtre,
+    rotation_range=15,
+    width_shift_range=0.1,
+    height_shift_range=0.1,
+    horizontal_flip=True,
+    fill_mode='nearest'
+)
+
+val_test_datagen = ImageDataGenerator(preprocessing_function=tibbi_filtre)
+
+# Klasörden Çekim İşlemi
+train_generator = train_datagen.flow_from_directory(
+    '/content/mw_lung_dataset/train',
+    target_size=(224, 224),
+    batch_size=32,
+    class_mode='binary'
+)
+
+val_generator = val_test_datagen.flow_from_directory(
+    '/content/mw_lung_dataset/val',
+    target_size=(224, 224),
+    batch_size=32,
+    class_mode='binary'
+)
+
+test_generator = val_test_datagen.flow_from_directory(
+    '/content/mw_lung_dataset/test',
+    target_size=(224, 224),
+    batch_size=32,
+    class_mode='binary',
+    shuffle=False
+)
+
+from tensorflow.keras.applications import DenseNet121
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D, Dropout, BatchNormalization
+from tensorflow.keras.optimizers import Adam
+from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping, ReduceLROnPlateau
+from tensorflow.keras.regularizers import l2
+
+# Temel model
+base_model_1 = DenseNet121(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
+base_model_1.trainable = True
+
+# Sadece ilk 50 katmanı dondur, kalanı eğit
+for layer in base_model_1.layers[:-150]:
+    layer.trainable = False
+
+model_1 = Sequential([
+    base_model_1,
+    GlobalAveragePooling2D(),
+    BatchNormalization(),
+    Dense(512, activation='relu', kernel_regularizer=l2(0.001)), # L2 ile ezberlemeyi önlüyoruz
+    Dropout(0.5),
+    Dense(256, activation='relu', kernel_regularizer=l2(0.001)),
+    Dropout(0.3),
+    Dense(1, activation='sigmoid')
+])
+
+model_1.compile(optimizer=Adam(learning_rate=1e-4),
+                  loss='binary_crossentropy',
+                  metrics=['accuracy'])
+
+checkpoint_1 = ModelCheckpoint('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model1_densenet_planB.keras',
+                                 monitor='val_accuracy',
+                                 save_best_only=True,
+                                 mode='max')
+
+early_stop_1 = EarlyStopping(monitor='val_loss', patience=8, restore_best_weights=True)
+
+reduce_lr_1 = ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=3, min_lr=1e-6)
+
+history_1 = model_1.fit(
+    train_generator,
+    validation_data=val_generator,
+    epochs=40,
+    callbacks=[checkpoint_1, early_stop_1, reduce_lr_1]
+)
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 2, 1)
+plt.plot(history_1.history['accuracy'], label='Train Accuracy')
+plt.plot(history_1.history['val_accuracy'], label='Val Accuracy')
+plt.title('DenseNet121 Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.legend()
+
+plt.subplot(1, 2, 2)
+plt.plot(history_1.history['loss'], label='Train Loss')
+plt.plot(history_1.history['val_loss'], label='Val Loss')
+plt.title('DenseNet121 Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.legend()
+
+plt.tight_layout()
+plt.show()
+
+import numpy as np
+import seaborn as sns
+from sklearn.metrics import confusion_matrix, classification_report, f1_score
+
+test_loss_1, test_acc_1 = model_1.evaluate(test_generator)
+print(f"\nTest Loss: {test_loss_1:.4f}")
+print(f"Test Accuracy: {test_acc_1:.4f}\n")
+
+predictions_1 = model_1.predict(test_generator)
+y_pred_1 = (predictions_1 > 0.5).astype(int).flatten()
+y_true_1 = test_generator.classes
+
+target_names = list(test_generator.class_indices.keys())
+
+print("Classification Report:")
+print(classification_report(y_true_1, y_pred_1, target_names=target_names))
+
+f1_1 = f1_score(y_true_1, y_pred_1)
+print(f"F1 Score: {f1_1:.4f}\n")
+
+cm_1 = confusion_matrix(y_true_1, y_pred_1)
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm_1, annot=True, fmt='d', cmap='Blues', xticklabels=target_names, yticklabels=target_names)
+plt.title('DenseNet121 Confusion Matrix')
+plt.ylabel('Gercek Sinif')
+plt.xlabel('Tahmin Edilen Sinif')
+plt.show()
+
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+from tensorflow.keras.preprocessing import image
+
+random_indices = random.sample(range(test_generator.samples), 10)
+labels_map = {v: k for k, v in test_generator.class_indices.items()}
+
+plt.figure(figsize=(18, 8))
+for i, idx in enumerate(random_indices):
+    plt.subplot(2, 5, i+1)
+
+    img_path = test_generator.filepaths[idx]
+    true_idx = test_generator.classes[idx]
+
+    img = image.load_img(img_path, target_size=(224, 224))
+    img_array = image.img_to_array(img)
+
+    img_filtered = tibbi_filtre(img_array)
+
+    pred_val = model_1.predict(np.expand_dims(img_filtered, axis=0), verbose=0)[0][0]
+    pred_idx = 1 if pred_val > 0.5 else 0
+
+    plt.imshow(img_filtered)
+    color = "green" if true_idx == pred_idx else "red"
+    plt.title(f"Gercek: {labels_map[true_idx]}\nTahmin: {labels_map[pred_idx]} ({pred_val:.2f})", color=color)
+    plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+
+from tensorflow.keras.applications import Xception
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D, Dropout, BatchNormalization
+from tensorflow.keras.optimizers import Adam
+from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping, ReduceLROnPlateau
+from tensorflow.keras.regularizers import l2
+
+# Xception Modeli
+base_model_2 = Xception(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
+base_model_2.trainable = True
+
+# Son 80 katmanını eğitime açıyoruz
+for layer in base_model_2.layers[:-80]:
+    layer.trainable = False
+
+model_2 = Sequential([
+    base_model_2,
+    GlobalAveragePooling2D(),
+    BatchNormalization(),
+    Dense(512, activation='relu', kernel_regularizer=l2(0.001)),
+    Dropout(0.5),
+    Dense(256, activation='relu', kernel_regularizer=l2(0.001)),
+    Dropout(0.3),
+    Dense(1, activation='sigmoid')
+])
+
+model_2.compile(optimizer=Adam(learning_rate=1e-4),
+                  loss='binary_crossentropy',
+                  metrics=['accuracy'])
+
+# Drive'a model_2 ismiyle kaydediyoruz
+checkpoint_2 = ModelCheckpoint('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model2_xception_planB.keras',
+                                 monitor='val_accuracy',
+                                 save_best_only=True,
+                                 mode='max')
+
+early_stop_2 = EarlyStopping(monitor='val_loss', patience=8, restore_best_weights=True)
+
+reduce_lr_2 = ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=3, min_lr=1e-6)
+
+history_2 = model_2.fit(
+    train_generator,
+    validation_data=val_generator,
+    epochs=40,
+    callbacks=[checkpoint_2, early_stop_2, reduce_lr_2]
+)
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 2, 1)
+plt.plot(history_2.history['accuracy'], label='Train Accuracy')
+plt.plot(history_2.history['val_accuracy'], label='Val Accuracy')
+plt.title('Xception Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.legend()
+
+plt.subplot(1, 2, 2)
+plt.plot(history_2.history['loss'], label='Train Loss')
+plt.plot(history_2.history['val_loss'], label='Val Loss')
+plt.title('Xception Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.legend()
+
+plt.tight_layout()
+plt.show()
+
+import numpy as np
+import seaborn as sns
+from sklearn.metrics import confusion_matrix, classification_report, f1_score
+
+test_loss_2, test_acc_2 = model_2.evaluate(test_generator)
+print(f"\nTest Loss: {test_loss_2:.4f}")
+print(f"Test Accuracy: {test_acc_2:.4f}\n")
+
+predictions_2 = model_2.predict(test_generator)
+y_pred_2 = (predictions_2 > 0.5).astype(int).flatten()
+y_true_2 = test_generator.classes
+
+target_names = list(test_generator.class_indices.keys())
+
+print("Classification Report:")
+print(classification_report(y_true_2, y_pred_2, target_names=target_names))
+
+f1_2 = f1_score(y_true_2, y_pred_2)
+print(f"F1 Score: {f1_2:.4f}\n")
+
+cm_2 = confusion_matrix(y_true_2, y_pred_2)
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm_2, annot=True, fmt='d', cmap='Blues', xticklabels=target_names, yticklabels=target_names)
+plt.title('Xception Confusion Matrix')
+plt.ylabel('Gercek Sinif')
+plt.xlabel('Tahmin Edilen Sinif')
+plt.show()
+
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+from tensorflow.keras.preprocessing import image
+
+random_indices = random.sample(range(test_generator.samples), 10)
+labels_map = {v: k for k, v in test_generator.class_indices.items()}
+
+plt.figure(figsize=(18, 8))
+for i, idx in enumerate(random_indices):
+    plt.subplot(2, 5, i+1)
+
+    img_path = test_generator.filepaths[idx]
+    true_idx = test_generator.classes[idx]
+
+    img = image.load_img(img_path, target_size=(224, 224))
+    img_array = image.img_to_array(img)
+
+
+    img_filtered = tibbi_filtre(img_array)
+
+    pred_val = model_2.predict(np.expand_dims(img_filtered, axis=0), verbose=0)[0][0]
+    pred_idx = 1 if pred_val > 0.5 else 0
+
+    plt.imshow(img_filtered)
+    color = "green" if true_idx == pred_idx else "red"
+    plt.title(f"Gercek: {labels_map[true_idx]}\nTahmin: {labels_map[pred_idx]} ({pred_val:.2f})", color=color)
+    plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+
+from tensorflow.keras.applications import ResNet50V2
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D, Dropout, BatchNormalization
+from tensorflow.keras.optimizers import Adam
+from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping, ReduceLROnPlateau
+from tensorflow.keras.regularizers import l2
+
+# ResNet50V2 Modeli
+base_model_3 = ResNet50V2(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
+base_model_3.trainable = True
+
+# ResNet'in son 60 katmanını ince ayara açıyoruz
+for layer in base_model_3.layers[:-60]:
+    layer.trainable = False
+
+model_3 = Sequential([
+    base_model_3,
+    GlobalAveragePooling2D(),
+    BatchNormalization(),
+    Dense(512, activation='relu', kernel_regularizer=l2(0.001)),
+    Dropout(0.5),
+    Dense(256, activation='relu', kernel_regularizer=l2(0.001)),
+    Dropout(0.3),
+    Dense(1, activation='sigmoid')
+])
+
+model_3.compile(optimizer=Adam(learning_rate=1e-4),
+                  loss='binary_crossentropy',
+                  metrics=['accuracy'])
+
+# Drive'a model_3 ismiyle kaydediyoruz
+checkpoint_3 = ModelCheckpoint('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model3_resnet50v2_planB.keras',
+                                 monitor='val_accuracy',
+                                 save_best_only=True,
+                                 mode='max')
+
+early_stop_3 = EarlyStopping(monitor='val_loss', patience=8, restore_best_weights=True)
+
+reduce_lr_3 = ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=3, min_lr=1e-6)
+
+history_3 = model_3.fit(
+    train_generator,
+    validation_data=val_generator,
+    epochs=40,
+    callbacks=[checkpoint_3, early_stop_3, reduce_lr_3]
+)
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 2, 1)
+plt.plot(history_3.history['accuracy'], label='Train Accuracy')
+plt.plot(history_3.history['val_accuracy'], label='Val Accuracy')
+plt.title('ResNet50V2 Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.legend()
+
+plt.subplot(1, 2, 2)
+plt.plot(history_3.history['loss'], label='Train Loss')
+plt.plot(history_3.history['val_loss'], label='Val Loss')
+plt.title('ResNet50V2 Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.legend()
+
+plt.tight_layout()
+plt.show()
+
+import numpy as np
+import seaborn as sns
+from sklearn.metrics import confusion_matrix, classification_report, f1_score
+
+test_loss_3, test_acc_3 = model_3.evaluate(test_generator)
+print(f"\nTest Loss: {test_loss_3:.4f}")
+print(f"Test Accuracy: {test_acc_3:.4f}\n")
+
+predictions_3 = model_3.predict(test_generator)
+y_pred_3 = (predictions_3 > 0.5).astype(int).flatten()
+y_true_3 = test_generator.classes
+
+target_names = list(test_generator.class_indices.keys())
+
+print("Classification Report:")
+print(classification_report(y_true_3, y_pred_3, target_names=target_names))
+
+f1_3 = f1_score(y_true_3, y_pred_3)
+print(f"F1 Score: {f1_3:.4f}\n")
+
+cm_3 = confusion_matrix(y_true_3, y_pred_3)
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm_3, annot=True, fmt='d', cmap='Blues', xticklabels=target_names, yticklabels=target_names)
+plt.title('ResNet50V2 Confusion Matrix')
+plt.ylabel('Gercek Sinif')
+plt.xlabel('Tahmin Edilen Sinif')
+plt.show()
+
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+from tensorflow.keras.preprocessing import image
+
+random_indices = random.sample(range(test_generator.samples), 10)
+labels_map = {v: k for k, v in test_generator.class_indices.items()}
+
+plt.figure(figsize=(18, 8))
+for i, idx in enumerate(random_indices):
+    plt.subplot(2, 5, i+1)
+
+    img_path = test_generator.filepaths[idx]
+    true_idx = test_generator.classes[idx]
+
+    img = image.load_img(img_path, target_size=(224, 224))
+    img_array = image.img_to_array(img)
+
+    img_filtered = tibbi_filtre(img_array)
+
+    pred_val = model_3.predict(np.expand_dims(img_filtered, axis=0), verbose=0)[0][0]
+    pred_idx = 1 if pred_val > 0.5 else 0
+
+    plt.imshow(img_filtered)
+    color = "green" if true_idx == pred_idx else "red"
+    plt.title(f"Gercek: {labels_map[true_idx]}\nTahmin: {labels_map[pred_idx]} ({pred_val:.2f})", color=color)
+    plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+
+from google.colab import drive
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import random
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+from tensorflow.keras.preprocessing import image
+from tensorflow.keras.models import load_model
+from sklearn.metrics import confusion_matrix, classification_report, f1_score
+
+# Drive bağlantısı ve zip çıkarma
+drive.mount('/content/drive')
+!unzip -q -o "/content/drive/MyDrive/Akciger_Kanseri_Projesi/mw_lung_dataset.zip" -d "/content"
+
+# Tıbbi filtre ve test verisi tanımlaması
+def tibbi_filtre(img):
+    img = np.array(img, dtype=np.uint8)
+    if len(img.shape) == 3 and img.shape[2] == 3:
+        gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+    else:
+        gray = img
+    denoised = cv2.medianBlur(gray, 5)
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
+    enhanced = clahe.apply(denoised)
+    final_img = cv2.cvtColor(enhanced, cv2.COLOR_GRAY2RGB)
+    return final_img.astype(np.float32) / 255.0
+
+val_test_datagen = ImageDataGenerator(preprocessing_function=tibbi_filtre)
+test_generator = val_test_datagen.flow_from_directory(
+    '/content/mw_lung_dataset/test',
+    target_size=(224, 224),
+    batch_size=32,
+    class_mode='binary',
+    shuffle=False
+)
+
+print("Modeller belleğe yükleniyor...")
+model_1 = load_model('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model1_densenet_planB.keras')
+model_2 = load_model('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model2_xception_planB.keras')
+model_3 = load_model('/content/drive/MyDrive/Akciger_Kanseri_Projesi/model3_resnet50v2_planB.keras')
+
+test_generator.reset()
+print("Tahminler alınıyor...")
+pred_1 = model_1.predict(test_generator)
+pred_2 = model_2.predict(test_generator)
+pred_3 = model_3.predict(test_generator)
+
+# Soft Voting işlemi
+ensemble_preds_proba = (pred_1 + pred_2 + pred_3) / 3.0
+y_pred_ensemble = (ensemble_preds_proba > 0.5).astype(int).flatten()
+y_true = test_generator.classes
+target_names = list(test_generator.class_indices.keys())
+
+# Raporlama
+print("\n" + "="*50)
+print("     ENSEMBLE MODELİ TEST SONUÇLARI")
+print("="*50)
+print(classification_report(y_true, y_pred_ensemble, target_names=target_names))
+
+f1_ens = f1_score(y_true, y_pred_ensemble)
+print(f"Ensemble F1 Score: {f1_ens:.4f}\n")
+
+cm_ens = confusion_matrix(y_true, y_pred_ensemble)
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm_ens, annot=True, fmt='d', cmap='Greens', xticklabels=target_names, yticklabels=target_names)
+plt.title('Ensemble Model Confusion Matrix (Soft Voting)')
+plt.ylabel('Gerçek Sınıf')
+plt.xlabel('Tahmin Edilen Sınıf')
+plt.tight_layout()
+plt.show()
+
+random_indices = random.sample(range(test_generator.samples), 10)
+labels_map = {v: k for k, v in test_generator.class_indices.items()}
+
+plt.figure(figsize=(18, 8))
+for i, idx in enumerate(random_indices):
+    plt.subplot(2, 5, i+1)
+
+    img_path = test_generator.filepaths[idx]
+    true_idx = test_generator.classes[idx]
+
+    img = image.load_img(img_path, target_size=(224, 224))
+    img_array = image.img_to_array(img)
+
+    img_filtered = tibbi_filtre(img_array)
+    img_for_pred = np.expand_dims(img_filtered, axis=0)
+
+    pred_1_val = model_1.predict(img_for_pred, verbose=0)[0][0]
+    pred_2_val = model_2.predict(img_for_pred, verbose=0)[0][0]
+    pred_3_val = model_3.predict(img_for_pred, verbose=0)[0][0]
+
+    ensemble_pred_val = (pred_1_val + pred_2_val + pred_3_val) / 3.0
+    pred_idx = 1 if ensemble_pred_val > 0.5 else 0
+
+    plt.imshow(img_filtered)
+    color = "green" if true_idx == pred_idx else "red"
+
+    title_text = f"Gerçek Sınıf: {labels_map[true_idx]}\nTahmin: {labels_map[pred_idx]} ({ensemble_pred_val:.2f})"
+    plt.title(title_text, color=color, fontweight='bold')
+    plt.axis('off')
+
+plt.suptitle("Ensemble Model - Rastgele 10 Görüntü Test Sonuçları", fontsize=16)
+plt.tight_layout()
+plt.show()
 
 ## İlk Çalıştırma ve Depo Kaydı
 

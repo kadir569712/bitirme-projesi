@@ -133,7 +133,12 @@ Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kald
 
 # DenseNet121 Grafik ve Sonuçları Görsel
 ![Doğruluk ve Kayıp Grafikleri](do%C4%9Fruluk-kay%C4%B1p%20grafikleri.png)
+(  Doğruluk (Accuracy) Grafiği: Eğitim (mavi) ve doğrulama (turuncu) doğruluk eğrileri çok benzer bir seyir izleyerek hızla yükselmiş ve 35. epoch civarında %90 seviyesinin üzerine oturmuştur. Bu, modelin hem eğitim hem de doğrulama veri setlerinde başarılı bir şekilde öğrenme gerçekleştirdiğinin göstergesidir.  Kayıp (Loss) Grafiği: Her iki eğri de oldukça pürüzsüz ve paralel bir şekilde düşüş göstererek 0.7-0.8 seviyelerine kadar inmiştir.)
+
 # ENSEMBLE MODEL MİMARİSİ Görsel
 ![Ensemble Model Mimarisi](ensemble%20model%20mimarisi.png)
 # DenseNet121 Karışıklık matrisi ile F1 Skoru Görsel
 ![DenseNet121 Karışıklık Matrisi ile F1 Skoru](DenseNet121%20Kar%C4%B1%C5%9F%C4%B1kl%C4%B1k%20Matrisi%20ile%20F1%20Skoru%20.png)
+Sağlıklı Tespiti: Model, 200 sağlıklı görüntünün 193 tanesini doğru bilerek oldukça yüksek bir başarı sergilemiştir.
+Tümörlü Tespiti: 200 tümörlü görüntünün 164 tanesini doğru sınıflandırıldı.
+Hatalı Tahminler: 7 sağlıklı görüntüyü yanlışlıkla tümörlü; 36 tümörlü görüntüyü ise yanlışlıkla sağlıklı olarak etiketlemiştir.

@@ -8,14 +8,14 @@ Sonuç, projemizin odaklandığı problemler; akciğer görüntülerindeki kanse
 
 # Görüntü Türü ve Veri Seti Bilgileri
 
- # Görüntü Türü: Mikrodalga görüntüleme 
- # Veri Seti Adı: GNU Octave Microwave Imaging Lung Cancer Dataset (`anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset`, arşiv: `mw_lung_dataset.zip`)
- # Sınıf Başına Görüntü Sayısı:** Toplam 4.000 görüntü — `healthy`: 2.000 (Train: 1.600, Val: 200, Test: 200), `tumorous`: 2.000 (Train: 1.600, Val: 200, Test: 200)
- # Hasta Sayısı: Veri seti dokümantasyonunda/raporunda açıkça belirtilmemiştir; GNU Octave mikrodalga görüntüleme örnekleri temel alınmaktadır.
- # Kullanım İzni / Lisans: unknown
+ #Görüntü Türü: MikroDalga Görüntüleme
+ #Veri Seti Adı: GNU Octave Microwave Imaging Lung Cancer Dataset (`anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset`, arşiv: `mw_lung_dataset.zip`)
+ #Sınıf Başına Görüntü Sayısı:** Toplam 4.000 görüntü — `healthy`: 2.000 (Train: 1.600, Val: 200, Test: 200), `tumorous`: 2.000 (Train: 1.600, Val: 200, Test: 200)
+ #Hasta Sayısı: Veri seti dokümantasyonunda/raporunda açıkça belirtilmemiştir; GNU Octave mikrodalga görüntüleme örnekleri temel alınmaktadır.
+ #Kullanım İzni / Lisans: unknown
 
  # Başarı Ölçütleri
  
- # Test Kümesinde Duyarlılık (Sensitivity / Recall):** `≥ 0.85` *(Mevcut Ensemble test sonucu: `0.83` / `167/200`)*
- # Test Kümesinde Özgünlük (Specificity):** `≥ 0.90` *(Mevcut Ensemble test sonucu: `0.95` / `191/200`)*
-# Ek Metrikler:** Accuracy (`0.90`), F1-Score (`0.8883`), Precision, Confusion Matrix ve Classification Report
+ #Test Kümesinde Duyarlılık (Sensitivity / Recall):`≥ 0.85` *(Mevcut Ensemble test sonucu: `0.83` / `167/200`)*
+ #Test Kümesinde Özgünlük (Specificity):`≥ 0.90` *(Mevcut Ensemble test sonucu: `0.95` / `191/200`)*
+#Ek Metrikler: Accuracy (`0.90`), F1-Score (`0.8883`), Precision, Confusion Matrix ve Classification Report

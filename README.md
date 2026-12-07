@@ -57,20 +57,6 @@ Kesinlik (Precision): Model tarafından tümörlü olarak tahmin edilen görünt
 Duyarlılık (Recall): Gerçekte tümörlü olan hastaların model tarafından yüzde kaç oranında doğru tespit edilebildiğini gösterir. Yanlış negatif vakalarının (kanserli hastanın gözden kaçması) en aza indirilmesi için tıbbi teşhis sistemlerinde en çok dikkat edilen metriktir.
 F1 Skoru: Kesinlik ve Duyarlılık değerlerinin harmonik ortalamasıdır. Sistemin genel ve dengeli tanı koyma başarısını özetler.
 
-
-
-
- # Başarı Ölçütleri
- 
-## Test Kümesi Sonuçları
-
-| Model | Accuracy | F1-Score | Duyarlılık (Sensitivity) | Özgünlük (Specificity) |
-| :--- | :---: | :---: | :---: | :---: |
-| DenseNet121 | 0.89 | 0.8841 | 0.82 | 0.96 |
-| ResNet50V2 | 0.88 | 0.8769 | 0.85 | 0.91 |
-| Xception | 0.88 | 0.8700 | 0.82 | 0.94 |
-| **Ensemble (Soft Voting)** | **0.90** | **0.8883** | **0.83** | **0.95** |
-
 # Proje Literatür İncelemesi
 Akciğer kanserinin erken teşhisi, hastaların hayatta kalma oranlarını artırmak için kritik bir öneme sahiptir. Geleneksel olarak tıp uzmanları, teşhis sürecinde röntgen ve bilgisayarlı tomografi (BT) gibi tıbbi görüntülerin manuel olarak incelenmesine güvenmişlerdir. Ancak literatür, manuel değerlendirmenin zaman alıcı olduğunu, insan hatasına ve uzmanlar arası yorum farklılıklarına açık olduğunu vurgulamaktadır. Son yıllarda yapay zeka, özellikle derin öğrenme (Deep Learning) ve Evrişimli Sinir Ağları (CNN), tıbbi görüntü analizinde devrim yaratmıştır. Birçok çalışma, bu algoritmaların özellik çıkarımını (feature extraction) otomatikleştirme ve tümör tespitinde yüksek teşhis doğruluğuna ulaşmadaki etkinliğini kanıtlamıştır. Akciğer kanserine yönelik derin öğrenme uygulamaları kapsamında, birçok araştırmacı tekil, önceden eğitilmiş (pre-trained) mimarilerin kullanımına odaklanmıştır. DenseNet121, ResNet ve Xception gibi modeller, akciğer nodüllerini ve anormalliklerini sınıflandırmadaki güçlü performansları nedeniyle literatürde sıkça atıf almaktadır. Ayrıca literatür, sağlam bir veri ön işleme (preprocessing) sürecinin gerekliliğini de güçlü bir şekilde vurgulamaktadır. Çalışmalar, Sınırlı Kontrastlı Uyarlamalı Histogram Eşitleme (CLAHE) ve medyan filtreleme gibi tekniklerin uygulanmasının görüntü kontrastını önemli ölçüde artırdığını, gürültüyü azalttığını ve ilgilenilen bölgeyi (ROI) izole ettiğini göstermektedir. Bu ön işleme adımları, tekil modellerin klinik açıdan en belirleyici özellikleri etkili bir şekilde öğrenmesine olanak tanımak için temel bir gerekliliktir. Bireysel derin öğrenim modelleri başarılarına rağmen, mevcut literatür bu modellerinin aşırı öğrenme (overfitting) yatkınlık veya yüksek değişkenlik göstermekte kliniklik verilerin zorlanması gibi sınırlı olmasına da dikkat çekmektedir. Bu zayıflıkları gidermek için, araştırmalarda topluluk öğrenmesi (ensemble learning) doğru belirgin bir yönelim başlar. Literatür, birden fazla ve birbirinden bağımsız tahmin modellerinin birleştirilmesinin, herhangi bir tekil ağın zayıflıklarını telafi ettiğini göstermektedir. Çoğunluk oylaması (majority voting) veya ağırlıklı ortalama (weighted averaging) gibi karar birleştirme stratejileri kullanan topluluk yaklaşımları, tek başına çalışan yöntemlere kıyasla tutarlı bir şekilde daha yüksek doğruluk, daha iyi genelleme yeteneği ve daha düşük yanlış ve pozitif (false-positive) oranları sunmaktadır. Bu projemiz, literatürdeki bu güncel eğilimlerle doğrudan uyum sağlamakta olup ve onların üzerine inşa edilmektedir. Üç ayrı metodolojik yaklaşım geliştirerek ve bunları bir topluluk (ensemble) çerçevesinde birleştirerek bu çalışma, ortak karar mekanizmasının kanıtlanmış avantajlarından yararlanmayı; nihayetinde akciğer kanseri tespiti için klinik kullanıma daha uygun, güvenilir ve sağlam bir tanı aracı sunmayı hedeflemektedir.
 
@@ -198,6 +184,18 @@ Hata Payı: Sadece 9 sağlıklı görüntüyü hatalı olarak tümörlü, 33 tü
  Genel Başarı (Accuracy): Ensemble modeliniz, test veri setindeki 400 görüntünün %90'ını doğru sınıflandırarak projenizdeki en yüksek genel doğruluk oranına ulaşmıştır.
  Sağlıklı (Healthy) Sınıfı: 0.90 F1-skoru ile oldukça başarılıdır. Özellikle 0.95 Recall değeri, sağlıklı dokuların neredeyse tamamını doğru teşhis ettiğini gösterir.
  Tümörlü (Tumorous) Sınıfı: 0.89 F1-skoru ile çok güçlüdür. Burada en dikkat çekici değer, 0.95 Precision (Kesinlik) oranıdır; bu, modelin "tümörlü" olarak işaretlediği görüntülerin yüksek oranda gerçekten tümörlü olduğunu kanıtlar.
+
+  # Başarı Ölçütleri
+ 
+## Test Kümesi Sonuçları
+
+| Model | Accuracy | F1-Score | Duyarlılık (Sensitivity) | Özgünlük (Specificity) |
+| :--- | :---: | :---: | :---: | :---: |
+| DenseNet121 | 0.89 | 0.8841 | 0.82 | 0.96 |
+| ResNet50V2 | 0.88 | 0.8769 | 0.85 | 0.91 |
+| Xception | 0.88 | 0.8700 | 0.82 | 0.94 |
+| **Ensemble (Soft Voting)** | **0.90** | **0.8883** | **0.83** | **0.95** |
+
 # TARTIŞMA VE SONUÇLAR
 Bu çalışmada, akciğer kanserinin erken ve doğru teşhislerine yönelik, ön işleme teknikleri ile zenginleştirilmiş ve üç farklı derin öğrenme mimarisinin (DenseNet121, ResNet50, Xception) birleştirildiği bütünleşik bir "Topluluk (Ensemble)" modeli önerilmiş ve başarıyla uygulanmıştır.Tartışma Çalışma süresince elde edilen bulgular, tıbbi görüntü işlemede sadece model mimarisinin değil, verinin modele sunulma biçiminin de kritik bir rol oynadığını göstermektedir. Ham görüntülere uygulanan Medyan filtresi ve CLAHE algoritması, görüntüdeki gürültüleri azaltarak tümörlü dokunun ayırt edilebilirliğini önemli ölçüde artırmıştır.Bireysel modeller bazında yapılan değerlendirmelerde; Xception mimarisi derinlemesine ayrılabilir evrişim katmanları sayesinde en istikrarlı performansı sergilerken, DenseNet121 mimarisi ise yoğun bağlantı yapısıyla ince doku detaylarını yakalamada avantaj sağlamıştır. Ancak her bir modelin kendi içinde bazı zor örneklerde yanıldığı gözlemlenmiştir. Önerilen "Topluluk (Ensemble)" yapısı, bu zayıflıkları gidermek için devreye girmiş ve "Soft Voting" mekanizması ile modellerin ortak kararlarını harmanlayarak test seti üzerinde %90 gibi yüksek bir genel doğruluk oranına ulaşmıştır. Bu sonuç, topluluk öğrenmesi yaklaşımlarının tıbbi görüntülemede tekil modellere göre daha güvenilir ve klinik karar destek süreçlerine daha uygun bir yapı sunduğunu desteklemektedir.
 Sonuç olarak yapılan analizler ve elde edilen metrikler (Doğruluk: %90, Tümörlü Sınıf için Kesinlik: 0.95, Duyarlılık: 0.83) ışığında, geliştirilen sistemin akciğer kanseri tespiti konusunda uzman hekimler için güçlü bir karar destek aracı olma potansiyeli taşıdığı kanıtlanmıştır. Eğitim ve doğrulama süreçlerinde görülen paralellik, modelin veriyi başarılı bir şekilde öğrendiğini ve aşırı öğrenme (overfitting) gibi olumsuz durumlardan başarıyla kaçındığını doğrulanmıştır.

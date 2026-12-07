@@ -188,6 +188,13 @@ Eğitim Performansı (Doğruluk ve Kayıp Grafikleri): Modelin eğitim (mavi) ve
   Sağlıklı (Healthy) Sınıfı: Modelin sağlıklı vakaları tespit etme başarısı oldukça yüksektir; sağlıklı olduğunu tahmin ettiklerinin %84'ü gerçekten sağlıklı (Precision), gerçek sağlıklıların ise %94'ünü başarıyla yakalamıştır (Recall).
  Tümörlü (Tumorous) Sınıfı: Modelin tümörlü olduğunu tahmin ettiklerinin %93'ü gerçekten tümörlüdür (Precision), bu da modelin tümör tanısı koyarken oldukça temkinli ve güvenilir olduğunu gösterir. Gerçek tümörlü vakaların ise %82'sini yakalayabilmiştir (Recall).
   Denge (F1-Score): Her iki sınıfın F1 skorlarının (0.88 ve 0.87) birbirine çok yakın olması, modelin sınıflar arasında dengeli bir ayrım yaptığını ve genel başarısının istikrarlı olduğunu kanıtlamaktadır.
+# Ensemble Confusion Matrix
+![Ensemble Confusion Matrix](<Ensemble Confusion Matrix.png>)
+Sağlıklı Tespiti: Model, 200 sağlıklı görüntünün 191 tanesini doğru tahmin ederek oldukça yüksek bir başarı yakalamıştır.
+Tümörlü Tespiti: 200 tümörlü görüntünün 167 tanesini doğru sınıflandırmıştır.
+Hata Payı: Sadece 9 sağlıklı görüntüyü hatalı olarak tümörlü, 33 tümörlü görüntüyü ise hatalı olarak sağlıklı olarak etiketlemiştir.
+
+  
 
   
 

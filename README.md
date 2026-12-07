@@ -159,3 +159,7 @@ Projeye yapılan son test ise Classification Report’tur. Classification report
 
 # ResNet50V2 Grafik ve Sonuçları
 ![ResNet50V2 Grafik ve Sonuçları](ResNet50V2%20Grafik%20ve%20Sonu%C3%A7lar%C4%B1.png)
+Dogruluk (Accuracy) Grafigi: Egitim dogrulugu istikrarli bir sekilde artarak yuzde 92.5 seviyesinin uzerine cikmistir. Dogrulama dogrulugu ise genel bir yukselis trendi ile yuzde 89 ile 90 civarina ulasmistir. Dogrulama cizgisindeki ufak dalgalanmalara ragmen ogrenme yonu pozitiftir.
+Kayip (Loss) Grafigi: Egitim kaybi 0.5 seviyelerine kadar puruzsuz bir sekilde dusmustur ve dogrulama kaybi da ona paralel olarak azalmistir.
+Genel Sonuc: Ozellikle kayip grafiginde egitim ve dogrulama cizgilerinin birbirine cok yakin ve paralel ilerlemesi, egitimin basarili oldugunu gosterir. Model, asiri ogrenme problemi yasamadan veriyi gayet iyi ogrenmistir
+

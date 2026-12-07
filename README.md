@@ -176,4 +176,6 @@ Genel Denge (F1-Score): Her iki sınıfın da F1 skoru 0.88'dir. Bu değer, mode
 # Xception Grafik ve Sonuçları
 ![Xception Grafik ve Sonuçları](Xception%20Grafik%20ve%20Sonu%C3%A7lar%C4%B1.png)
 Genel  Doğruluk (Accuracy): Test verisi üzerinde %90 gibi oldukça yüksek bir başarı yakalamış.  Tümörlü (Tumorous) Sınıfı: Gerçek kanserli vakaların %89'unu doğru tespit etmiş (Recall: 0.89) ve "tümörlü" dediği vakaların %91'i gerçekten kanserli çıkmış (Precision: 0.91).Sağlıklı (Healthy) Sınıfı: Sağlıklı görüntüleri yakalamadaki başarısı daha da yüksek, %91 (Recall: 0.91).
-F1-Skoru: Hem tümörlü hem de sağlıklı sınıfında 0.90 gibi gayet dengeli ve yüksek bir skor elde etmiş
+F1-Skoru: Hem tümörlü hem de sağlıklı sınıfında 0.90 gibi gayet dengeli ve yüksek bir skor elde etmiş.
+# Xception Confusion Matrix
+

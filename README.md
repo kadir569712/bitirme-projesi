@@ -121,8 +121,8 @@ Literatürde akciğer kanseri görüntülerinin sınıflandırılmasında derin 
 ## İlk Çalıştırma ve Depo Kaydı
 
 * **Veri Durumu:** `mw_lung_dataset` (4.000 görüntü: 3.200 train, 400 valid, 400 test; dengeli *Healthy* ve *Tumorous*) ortamda doğrulandı; kaynak/izin: `___`.
-* **Çalıştırma Ortamı:** `___` (yerel bilgisayar / Google Colab — kullanılan kütüphaneler ve sürümleri: `___`).
-* **İlk Çıktı:** İlk okuma ve çalışma çıktısı alındı ve depoya eklendi (`___` dosya yolu / çıktı özeti).
+* **Çalıştırma Ortamı:**  (yerel bilgisayar / Google Colab — kullanılan kütüphaneler ve sürümleri: `___`).
+* **İlk Çıktı:** İlk okuma ve çalışma çıktısı alındı ve depoya eklendi.
 
 
 # SONUÇLAR

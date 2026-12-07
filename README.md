@@ -44,6 +44,7 @@ Bu çalışmada akciğer kanseri teşhisi için tek bir derin öğrenme ağını
 
 Bu çalışmada, akciğer görüntülerinden kanser tespiti yapabilmek amacıyla derin öğrenme ve transfer öğrenme stratejileri kullanılmıştır. ImageNet veri seti üzerinde önceden eğitilmiş üç farklı temel mimari olan DenseNet121, ResNet50 ve Xception modelleri projeye entegre edilmiştir. Modellerin sınıflandırma katmanları projeye özgü olarak yeniden düzenlenmiş; özellik haritalarını vektörleştirmek için Global Average Pooling kullanılmıştır. Aşırı öğrenmeyi engellemek amacıyla L2 Regülarizasyonu, Dropout ve Batch Normalization teknikleri uygulanmıştır.
 Model eğitimleri sırasında optimizasyon için Adam algoritması, kayıp fonksiyonu olarak ise Binary Crossentropy tercih edilmiştir. Eğitim sürecini optimize etmek için Erken Durdurma (Early Stopping) ve Öğrenme Oranı Düşürücü (Reduce LR On Plateau) algoritmaları kullanılmıştır. Bireysel olarak eğitilen bu üç modelin (DenseNet121, ResNet50, Xception) ürettiği tahmin olasılıkları, bir Topluluk (Ensemble) Öğrenmesi mekanizmasıyla birleştirilerek nihai teşhis kararı oluşturulmuş ve tekil modellerin zayıflıkları bu sayede giderilmiştir.
+
 # Değerlendirme Metrikleri
 Geliştirilen modellerin ve oluşturulan topluluk yapısının sınıflandırma performansını objektif olarak ölçmek için karmaşıklık matrisi temel alınarak çeşitli istatistiksel metrikler hesaplanmıştır. Bu metrikler, Doğru Pozitif (TP), Doğru Negatif (TN), Yanlış Pozitif (FP) ve Yanlış Negatif (FN) değerleri üzerinden üretilmiştir:
 Doğruluk (Accuracy): Modelin veri setindeki tüm sağlıklı ve tümörlü görüntüleri ne oranda doğru sınıflandırdığını gösteren temel başarı ölçütüdür.
@@ -143,3 +144,8 @@ Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kald
 Sağlıklı Tespiti: Model, 200 sağlıklı görüntünün 193 tanesini doğru bilerek oldukça yüksek bir başarı sergilemiştir.
 Tümörlü Tespiti: 200 tümörlü görüntünün 164 tanesini doğru sınıflandırıldı.
 Hatalı Tahminler: 7 sağlıklı görüntüyü yanlışlıkla tümörlü; 36 tümörlü görüntüyü ise yanlışlıkla sağlıklı olarak etiketlemiştir.
+
+
+# Classification Report
+Classification report, sınıflandırma modelinin performansını detaylı bir şekilde değerlendirmek için kullanılır. Her sınıf için precision (kesinlik), recall (duyarlılık), F1-score ve destek (örnek sayısı) gibi metrikleri sunar. Precision, modelin doğru tahmin ettiği örnek oranını; recall, gerçek sınıfa ait örneklerden kaçını doğru yakaladığını gösterir. F1-score ise bu iki metriğin dengeli bir birleşimidir. Bu rapor, modelin hangi sınıflarda başarılı, hangi sınıflarda zayıf olduğunu net şekilde ortaya koyar ve geliştirme için yol gösterir. Genel doğruluktan daha kapsamlı bir performans analizi sağlar.
+

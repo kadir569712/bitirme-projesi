@@ -132,7 +132,6 @@ Test aşamasında ise sistemin genel sınıflandırma başarımı, daha önce hi
 Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kaldığı kör noktalar topluluk yapısı sayesinde kapatılmıştır. Modellerin sınıf bazındaki Kesinlik (Precision) ve Duyarlılık (Recall) dengesini en objektif şekilde özetleyen Macro F1-Skoru ve veri dağılımını gözeten Weighted F1-Skoru (Şekil 4.) değerleri, önerilen ensemble modelde en yüksek başarı seviyesine ulaşmıştır. Elde edilen tüm bu sayısal ve görsel veriler, medyan ve CLAHE filtreleriyle desteklenmiş üçlü ensemble modelin, akciğer kanseri tespitinde son derece yüksek doğrulukta, güvenilir ve klinik karar destek süreçlerine uygun bir bilgisayar destekli tanı aracı olduğunu kanıtlamıştır.
 
 # GRAFİK GÖRSELLER
-
 ![Görsel 1](görsel1.png) 
 ![Ensemble Model Mimarisi](ensemble%20model%20mimarisi.png)
 

@@ -135,5 +135,5 @@ Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kald
 
 ![Görsel 1](görsel1.png) 
 
-![Ensemble Model Mimarisi](ensemble_model_mimarisi.png)
+![Ensemble Model Mimarisi](ensemble%20model%20mimarisi.png)
 

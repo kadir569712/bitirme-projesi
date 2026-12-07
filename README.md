@@ -167,4 +167,5 @@ Genel Sonuc: Ozellikle kayip grafiginde egitim ve dogrulama cizgilerinin birbiri
 Doğru Tahminler: Model, 200 sağlıklı görüntünün 181'ini doğru bir şekilde sağlıklı olarak; 200 tümörlü görüntünün ise 171'ini doğru bir şekilde tümörlü olarak tespit etmiştir.
 Hatalı Tahminler: 19 sağlıklı görüntüyü yanlışlıkla tümörlü (Yanlış Pozitif) zannederken; 29 tümörlü görüntüyü ise yanlışlıkla sağlıklı (Yanlış Negatif) olarak sınıflandırmıştır.
 Ortadaki koyu renkli kutularda yoğunlaşan yüksek sayılar (181 ve 171), modelin kanserli ve sağlıklı dokuları genel olarak başarılı ve yüksek bir doğrulukla ayırt edebildiğini göstermektedir.
+# ResNet50V2 Classification Report
 

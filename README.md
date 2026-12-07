@@ -162,4 +162,9 @@ Projeye yapılan son test ise Classification Report’tur. Classification report
 Dogruluk (Accuracy) Grafigi: Egitim dogrulugu istikrarli bir sekilde artarak yuzde 92.5 seviyesinin uzerine cikmistir. Dogrulama dogrulugu ise genel bir yukselis trendi ile yuzde 89 ile 90 civarina ulasmistir. Dogrulama cizgisindeki ufak dalgalanmalara ragmen ogrenme yonu pozitiftir.
 Kayip (Loss) Grafigi: Egitim kaybi 0.5 seviyelerine kadar puruzsuz bir sekilde dusmustur ve dogrulama kaybi da ona paralel olarak azalmistir.
 Genel Sonuc: Ozellikle kayip grafiginde egitim ve dogrulama cizgilerinin birbirine cok yakin ve paralel ilerlemesi, egitimin basarili oldugunu gosterir. Model, asiri ogrenme problemi yasamadan veriyi gayet iyi ogrenmistir
+# ResNet50V2 Confusion Matrix
+![ResNet50V2 Confusion Matrix](ResNet50V2%20Confusion%20Matrix.png)
+Doğru Tahminler: Model, 200 sağlıklı görüntünün 181'ini doğru bir şekilde sağlıklı olarak; 200 tümörlü görüntünün ise 171'ini doğru bir şekilde tümörlü olarak tespit etmiştir.
+Hatalı Tahminler: 19 sağlıklı görüntüyü yanlışlıkla tümörlü (Yanlış Pozitif) zannederken; 29 tümörlü görüntüyü ise yanlışlıkla sağlıklı (Yanlış Negatif) olarak sınıflandırmıştır.
+Ortadaki koyu renkli kutularda yoğunlaşan yüksek sayılar (181 ve 171), modelin kanserli ve sağlıklı dokuları genel olarak başarılı ve yüksek bir doğrulukla ayırt edebildiğini göstermektedir.
 

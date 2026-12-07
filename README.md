@@ -183,6 +183,11 @@ Eğitim Performansı (Doğruluk ve Kayıp Grafikleri): Modelin eğitim (mavi) ve
  Karmaşıklık Matrisi (Confusion Matrix): Model, 400 test görüntüsünden 187 sağlıklı görüntüyü doğru, 164 tümörlü görüntüyü doğru sınıflandırmıştır. 13 sağlıklı görüntüyü hatalı olarak tümörlü, 36 tümörlü görüntüyü ise hatalı olarak sağlıklı şeklinde etiketlemiştir.
   Sınıflandırma Raporu (Classification Report): Modelin genel doğruluk oranı %88 olarak hesaplanmıştır. Sağlıklı sınıfı için 0.88, tümörlü sınıfı için de 0.88 F1-skoru elde edilmiştir. Bu sonuçlar, modelin hem sağlıklı hem de tümörlü dokuları tespit etmede oldukça dengeli ve başarılı bir performans sergilediğini ortaya koyar.
  # Xception Classification Report 
- 
+ ![Xception Classification Report](<Xception Classification Report.png>)
+ Genel Doğruluk (Accuracy): Modelin toplam 400 test görüntüsünü %88 oranında doğru sınıflandırdığını göstermektedir.
+  Sağlıklı (Healthy) Sınıfı: Modelin sağlıklı vakaları tespit etme başarısı oldukça yüksektir; sağlıklı olduğunu tahmin ettiklerinin %84'ü gerçekten sağlıklı (Precision), gerçek sağlıklıların ise %94'ünü başarıyla yakalamıştır (Recall).
+ Tümörlü (Tumorous) Sınıfı: Modelin tümörlü olduğunu tahmin ettiklerinin %93'ü gerçekten tümörlüdür (Precision), bu da modelin tümör tanısı koyarken oldukça temkinli ve güvenilir olduğunu gösterir. Gerçek tümörlü vakaların ise %82'sini yakalayabilmiştir (Recall).
+  Denge (F1-Score): Her iki sınıfın F1 skorlarının (0.88 ve 0.87) birbirine çok yakın olması, modelin sınıflar arasında dengeli bir ayrım yaptığını ve genel başarısının istikrarlı olduğunu kanıtlamaktadır.
+
   
 

@@ -168,4 +168,9 @@ Doğru Tahminler: Model, 200 sağlıklı görüntünün 181'ini doğru bir şeki
 Hatalı Tahminler: 19 sağlıklı görüntüyü yanlışlıkla tümörlü (Yanlış Pozitif) zannederken; 29 tümörlü görüntüyü ise yanlışlıkla sağlıklı (Yanlış Negatif) olarak sınıflandırmıştır.
 Ortadaki koyu renkli kutularda yoğunlaşan yüksek sayılar (181 ve 171), modelin kanserli ve sağlıklı dokuları genel olarak başarılı ve yüksek bir doğrulukla ayırt edebildiğini göstermektedir.
 # ResNet50V2 Classification Report
+![ResNet50V2 Classification Report](ResNet50V2%20Classification%20Report.png)
+Genel Doğruluk (Accuracy): Toplam 400 test görüntüsünün %88'i model tarafından doğru tahmin edilmiştir.
+Tümörlü (Tumorous) Sınıfı: Model, gerçek tümörlü vakaların %86'sını doğru bir şekilde bulabilmiş (Recall: 0.86) ve "tümörlü" olarak tahmin ettiği vakaların %90'ı gerçekten tümörlü çıkmıştır (Precision: 0.90).
+Sağlıklı (Healthy) Sınıfı: Gerçek sağlıklı görüntülerin %91'ini başarıyla tespit etmiş (Recall: 0.91) ve "sağlıklı" tahmini yaptığı vakaların %86'sında haklı çıkmıştır (Precision: 0.86).
+Genel Denge (F1-Score): Her iki sınıfın da F1 skoru 0.88'dir. Bu değer, modelin sınıflar arasında ayrımcılık yapmadığını, her iki durumu da tespit etmede dengeli ve oldukça başarılı bir şekilde çalıştığını gösterir.
 

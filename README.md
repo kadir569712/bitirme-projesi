@@ -62,3 +62,8 @@ Literatürde akciğer kanseri görüntülerinin sınıflandırılmasında derin 
 [5] Y. Huang, Q. Xie, J. Zhu, H. Zang, Y. Le, and L. Liu, "Lung cancer multi-subtype classification via soft-voting ensemble architecture," Network, pp. 1–19, 2026, doi: 10.1080/0954898X.2026.2758630.
 
 
+
+## Sistem Blok Şeması
+
+![Sistem Blok Şeması](sistem_blok_semasi.png)
+

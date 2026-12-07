@@ -156,3 +156,6 @@ Classification report, sınıflandırma modelinin performansını detaylı bir �
 # DenseNet121 Classification Report Görsel
 ![DenseNet121 Classification Report](DenseNet121%20Classification%20Report.png)
 Projeye yapılan son test ise Classification Report’tur. Classification report sonuçlarına göre, model genel olarak yüksek bir doğruluk oranı (%90) göstermektedir.Bu sınıf için F1 skoru 0.90 gibi çok yüksek bir değere ulaşmıştır. Daha fazla veri ve Genel olarak, model daha fazla örneğe sahip sınıflarda daha iyi sonuç verirken, az örnekli sınıflarda iyileştirme potansiyeli bulunmaktadır.
+
+# ResNet50V2 Grafik ve Sonuçları
+![ResNet50V2 Grafik ve Sonuçları](ResNet50V2%20Grafik%20ve%20Sonu%C3%A7lar%C4%B1.png)

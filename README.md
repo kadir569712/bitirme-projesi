@@ -1,8 +1,11 @@
 # BİTİRME PROJESİ 1
+
 GNU Octave Mikrodalga Görüntüleme ile Akciğer Kanseri Tespiti (Ensemble)
 # PROJE ADI
+
 GNU Octave mikrodalga görüntüleme akciğer kanseri veri setindeki görüntülere medyan filtre ve CLAHE ön işleme uygulandıktan sonra DenseNet121, Xception ve ResNet50V2 mimarilerinin Soft Voting topluluk (ensemble) yaklaşımıyla ikili sınıflandırılması.
 # PROBLEM
+
 Akciğer Kanseri Tespitinde Derin Öğrenme Modellerinin Karşılaştırılması ve Topluluk (Ensemble) Öğrenmesi ile Başarının ArtırılmasıAkciğer kanseri, dünya genelinde kansere bağlı ölümlerin en yaygın nedenlerinden biri olup, hastalığın erken teşhisi tedavi başarı oranını ve hastaların hayatta kalma şansını doğrudan etkilemektedir. Geleneksel tıbbi görüntüleme yöntemlerinin doktorlar tarafından manuel olarak incelenmesi, hem zaman alıcı bir süreçtir hem de insan faktörüne bağlı hata veya yorum farklılıkları riskini barındırmaktadır. Bu noktada, yapay zeka ve derin öğrenme algoritmaları, tıbbi görüntülerin analizinde hızlı, objektif ve yüksek doğrulukta destekleyici araçlar olarak öne çıkmaktadır.Bu projenin temel problemi, akciğer görüntü veri setleri üzerinde (örneğin X-ray veya Tomografi görüntüleri) hangi derin öğrenme mimarilerinin tümörlü ve sağlıklı dokuları ayırt etmede daha başarılı olduğunu tespit etmek ve farklı modellerin güçlü yönlerini birleştirerek nihai tahmin performansını daha da optimize etmektir.Bu amaç doğrultusunda projede üç farklı derin öğrenme yöntemi  önceden eğitilmiş ağlar temel alınarak sıfırdan veya ince ayar -fine tuning- ile eğitilen modeller) kullanılmıştır. Görüntüler üzerinde medyan filtresi ve CLAHE gibi tıbbi görüntü işlemeye özel ön işleme (preprocessing) teknikleri uygulanarak mikrodalga parazitleri temizlenmiş ve tümör/doku kontrastı artırılmıştır. Buna rağmen, tek bir modelin (yöntemin) kullanılması, farklı veri örüntülerine veya radyolojik artefaktlara karşı modelin spesifik hatalar yapmasına sebep olabilmektedir. Bu problemleri aşmak için proje de bir topluluk  yaklaşımları geliştirildi. Seçilen bu üç bağımsız yöntemin tahmin sonuçları bir araya getirilerek çoğunluk oylaması (majority voting) veya ağırlıklı ortalama gibi yöntemlerle son karar mekanizması oluşturuldu.
 Sonuç, projemizin odaklandığı problemler; akciğer görüntülerindeki kanserli dokuların tespitlerinde, farklı tıbbi görüntü filtreleriyle desteklenmiş üç değişik derin öğrenme modelinin performanslarını ölçmek ve bu modelleri bir "topluluk" yapısında birleştirerek tekil modellerin zayıflıklarını kapatan, klinik kullanıma daha uygun, hata payı minimize edildi ve genel doğruluğu yüksek bir yapay zeka destekli teşhis aracı geliştirmektir.
 
@@ -27,6 +30,7 @@ ResNet (Artık Sinir Ağı), derin sinir ağlarında model derinleştikçe ortay
 #Xception, geleneksel evrişim işlemlerini uzamsal korelasyonlar ve kanal korelasyonları olarak ikiye ayıran derinlemesine ayrılabilir evrişim tekniğine dayanır. Xception, modelin parametre sayısını ciddi oranda azaltırken işlem verimliliğini artırır ve özellik çıkarım sürecini çok daha etkili hale getirir. Akciğer kanseri tespitinde görüntülerin yapısal özelliklerini ve doku anormalliklerini ayırt etmede güçlü bir işlem kapasitesi sunar.
 
 # Önerilen Model
+
 Bu çalışmada akciğer kanseri teşhisi için tek bir derin öğrenme ağının kullanılması yerine, farklı mimarilerin güçlü yönlerini bir araya getiren bütünleşik bir "Topluluk (Ensemble)" modeli önerilmektedir. Önerilen sistem; tıbbi görüntü ön işleme, üç paralel derin öğrenme ağı (DenseNet121, ResNet50, Xception) ve bir ortak karar katmanından oluşan uçtan uca bir mimaridir.
 Önerilen modelin işleyiş mimarisi şu üç temel aşamadan oluşmaktadır:
 
@@ -46,6 +50,7 @@ Bu çalışmada, akciğer görüntülerinden kanser tespiti yapabilmek amacıyla
 Model eğitimleri sırasında optimizasyon için Adam algoritması, kayıp fonksiyonu olarak ise Binary Crossentropy tercih edilmiştir. Eğitim sürecini optimize etmek için Erken Durdurma (Early Stopping) ve Öğrenme Oranı Düşürücü (Reduce LR On Plateau) algoritmaları kullanılmıştır. Bireysel olarak eğitilen bu üç modelin (DenseNet121, ResNet50, Xception) ürettiği tahmin olasılıkları, bir Topluluk (Ensemble) Öğrenmesi mekanizmasıyla birleştirilerek nihai teşhis kararı oluşturulmuş ve tekil modellerin zayıflıkları bu sayede giderilmiştir.
 
 # Değerlendirme Metrikleri
+
 Geliştirilen modellerin ve oluşturulan topluluk yapısının sınıflandırma performansını objektif olarak ölçmek için karmaşıklık matrisi temel alınarak çeşitli istatistiksel metrikler hesaplanmıştır. Bu metrikler, Doğru Pozitif (TP), Doğru Negatif (TN), Yanlış Pozitif (FP) ve Yanlış Negatif (FN) değerleri üzerinden üretilmiştir:
 Doğruluk (Accuracy): Modelin veri setindeki tüm sağlıklı ve tümörlü görüntüleri ne oranda doğru sınıflandırdığını gösteren temel başarı ölçütüdür.
 Kesinlik (Precision): Model tarafından tümörlü olarak tahmin edilen görüntülerin gerçekte yüzde kaçının gerçekten tümörlü olduğunu ifade eder. Yanlış pozitif teşhislerin oranını kontrol etmek için kritik bir metriktir.

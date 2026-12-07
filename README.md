@@ -134,4 +134,4 @@ Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kald
 # GRAFİK GÖRSELLER
 ![Doğruluk ve Kayıp Grafikleri](do%C4%9Fruluk-kay%C4%B1p%20grafikleri.png)
 ![Ensemble Model Mimarisi](ensemble%20model%20mimarisi.png)
-
+![DenseNet121 Karışıklık Matrisi ile F1 Skoru](DenseNet121%20Kar%C4%B1%C5%9F%C4%B1kl%C4%B1k%20Matrisi%20ile%20F1%20Skoru.png)

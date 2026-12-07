@@ -1,4 +1,4 @@
-# BİTİRME PROJESİ
+# BİTİRME PROJESİ 1
 GNU Octave Mikrodalga Görüntüleme ile Akciğer Kanseri Tespiti (Ensemble)
 # PROJE ADI
 GNU Octave mikrodalga görüntüleme akciğer kanseri veri setindeki görüntülere medyan filtre ve CLAHE ön işleme uygulandıktan sonra DenseNet121, Xception ve ResNet50V2 mimarilerinin Soft Voting topluluk (ensemble) yaklaşımıyla ikili sınıflandırılması.
@@ -13,6 +13,35 @@ Sonuç, projemizin odaklandığı problemler; akciğer görüntülerindeki kanse
  #Sınıf Başına Görüntü Sayısı:** Toplam 4.000 görüntü — `healthy`: 2.000 (Train: 1.600, Val: 200, Test: 200), `tumorous`: 2.000 (Train: 1.600, Val: 200, Test: 200)
  #Hasta Sayısı: Veri seti dokümantasyonunda/raporunda açıkça belirtilmemiştir; GNU Octave mikrodalga görüntüleme örnekleri temel alınmaktadır.
  #Kullanım İzni / Lisans: unknown
+
+
+
+# MİMARİ YAPILAR VE ORTAK SINIFLANDIRMA KATMANLARI
+
+Bu projede, akciğer kanseri tespiti görevini yerine getirmek üzere ImageNet veri seti üzerinde önceden eğitilmiş üç farklı derin öğrenme mimarisi kullanılmıştır. Modellerin her biri transfer öğrenme yaklaşımıyla ele alınmış ve mevcut veri setine uyum sağlamaları amacıyla ince ayar (fine-tuning) işleminden geçirilmiştir. Kullanılan temel mimarilerin ve projeye özgü eklenen katmanların mimari yapıları aşağıda açıklanmıştır:
+
+# DenseNet121 Mimarisi
+ DenseNet (Yoğun Bağlantılı Sinir Ağı), ağ içerisindeki her bir katmanın kendinden önceki tüm katmanlardan doğrudan bilgi aldığı bir yapıdır. Bu yoğun bağlantı yapısı sayesinde, görüntülerden çıkarılan özellikler ağın en derin katmanlarına kadar kaybolmadan iletilir. DenseNet121, parametre verimliliği sağlarken aynı zamanda kaybolan gradyan problemini büyük ölçüde çözer. Akciğer görüntülerindeki küçük nodüllerin ve doku farklılıklarının ağın sonuna kadar taşınmasında yüksek bir başarı gösterir.
+ 
+# ResNet50V2 Mimarisi
+ResNet (Artık Sinir Ağı), derin sinir ağlarında model derinleştikçe ortaya çıkan performans düşüşü ve kaybolan gradyan problemlerini atlama bağlantıları (skip connections) kullanarak aşan bir mimaridir. ResNet50, giriş verisini bazı evrişim katmanlarını atlayarak doğrudan bir sonraki bloğun çıkışına ekler. Bu sayede ağ sadece öğrenilmesi gereken artık (residual) bilgiye odaklanır. Akciğer görüntülerindeki karmaşık paternlerin öğrenilmesinde, ağın derinliğinden ödün vermeden yüksek doğruluk sağlamaktadır
+
+# Xception Mimarisi
+#Xception, geleneksel evrişim işlemlerini uzamsal korelasyonlar ve kanal korelasyonları olarak ikiye ayıran derinlemesine ayrılabilir evrişim tekniğine dayanır. Xception, modelin parametre sayısını ciddi oranda azaltırken işlem verimliliğini artırır ve özellik çıkarım sürecini çok daha etkili hale getirir. Akciğer kanseri tespitinde görüntülerin yapısal özelliklerini ve doku anormalliklerini ayırt etmede güçlü bir işlem kapasitesi sunar.
+
+# Önerilen Model
+Bu çalışmada akciğer kanseri teşhisi için tek bir derin öğrenme ağının kullanılması yerine, farklı mimarilerin güçlü yönlerini bir araya getiren bütünleşik bir "Topluluk (Ensemble)" modeli önerilmektedir. Önerilen sistem; tıbbi görüntü ön işleme, üç paralel derin öğrenme ağı (DenseNet121, ResNet50, Xception) ve bir ortak karar katmanından oluşan uçtan uca bir mimaridir.
+Önerilen modelin işleyiş mimarisi şu üç temel aşamadan oluşmaktadır:
+
+# 1. Zenginleştirilmiş Girdi Aşaması: Sisteme verilen ham akciğer görüntüleri, doğrudan modellere aktarılmadan önce özel bir tıbbi filtreleme boru hattından (pipeline) geçer. Medyan filtresi ile görüntüdeki anlamsız parazitler ve cihaz kaynaklı gürültüler temizlenirken, CLAHE algoritması ile doku ve şüpheli kitle (tümör) arasındaki kontrast maksimize edilir. Böylece modelin odaklanacağı özellikler (ROI) netleştirilir.
+# 2. Paralel Özellik Çıkarımı Aşaması: Ön işlemden geçen görüntüler, eş zamanlı olarak üç farklı ve bağımsız mimariye beslenir:
+# DenseNet121 Kolu: Yoğun bağlantıları sayesinde görüntüdeki alt düzey (kenar, doku vb.) ve üst düzey özellikleri kaybetmeden harmanlar.
+# ResNet50 Kolu: Atlama bağlantıları (skip connections) ile derin katmanlarda oluşan kayıpları engeller ve akciğer dokusundaki karmaşık kanserli paternleri öğrenir.
+# Xception Kolu: Derinlemesine ayrılabilir evrişimler sayesinde, dokuların uzamsal farklılıklarını daha az parametre ile yüksek verimlilikte analiz eder. Her üç model de transfer öğrenme ile eğitilmiş olup, kendi özel sınıflandırma katmanları (Global Average Pooling, Dropout, Batch Normalization) aracılığıyla hastanın kanserli veya sağlıklı olma ihtimaline dair bağımsız olasılık değerleri üretir.
+
+# Karar Birleştirme (Ensemble) Aşaması: Önerilen mimarinin en kritik noktası olan bu aşamada, DenseNet121, ResNet50 ve Xception kollarından gelen bağımsız tahmin sonuçları birleştirilir. Sistem, bu üç modelin ürettiği olasılık skorlarının ortalamasını alarak veya çoğunluk oylaması yaparak nihai bir teşhis kararı üretir.
+
+# Neden Bu Model Önerildi? Tek bir derin öğrenme modeli, belirli görüntü tiplerinde (örneğin soluk veya çok gürültülü görüntülerde) aşırı öğrenmeye (overfitting) düşebilir veya kör noktalar oluşturabilir. Önerilen bu çoklu Ensemble mimarisi, bir modelin yanıldığı veya emin olamadığı bir vakada diğer iki modelin doğru tespiti ile hatayı telafi etmesini sağlar. Bu sayede Yanlış Pozitif (FP) ve Yanlış Negatif (FN) oranları minimize edilerek, klinik standartlara çok daha uygun, genel doğruluğu, kesinliği ve F1 skoru yüksek bir bilgisayar destekli tanı aracı elde edildi.
 
  # Başarı Ölçütleri
  
@@ -66,4 +95,30 @@ Literatürde akciğer kanseri görüntülerinin sınıflandırılmasında derin 
 ## Sistem Blok Şeması
 
 ![Sistem Blok Şeması](sistem_blok_semasi.png)
+
+
+# Veri Seti ve Kullanılan Araçlar
+
+| Veri seti | Kaynak ve kullanım izni | Örnek sayısı | Kütüphane ve sürümü |
+| :--- | :--- | :---: | :--- |
+| `mw_lung_dataset` (*MW Lung Dataset*) | ___ | 4.000 (3.200 train, 400 valid, 400 test; her bölümde eşit *Healthy* ve *Tumorous*) | TensorFlow (`___`) |
+
+
+## İlk Çalıştırma ve Depo Kaydı
+
+* **Veri Durumu:** `mw_lung_dataset` (4.000 görüntü: 3.200 train, 400 valid, 400 test; dengeli *Healthy* ve *Tumorous*) ortamda doğrulandı; kaynak/izin: `___`.
+* **Çalıştırma Ortamı:** `___` (yerel bilgisayar / Google Colab — kullanılan kütüphaneler ve sürümleri: `___`).
+* **İlk Çıktı:** İlk okuma ve çalışma çıktısı alındı ve depoya eklendi (`___` dosya yolu / çıktı özeti).
+
+
+# SONUÇLAR
+
+Proje kapsamında geliştirilen derin öğrenme modellerinin ve önerilen topluluk (ensemble) yapısının başarısını değerlendirmek amacıyla Doğruluk (Accuracy) Grafiği (Şekil 2.), Kayıp (Loss) Grafiği (Şekil 3.), Karışıklık Matrisi ile F1 Skoru (Macro ve Weighted) (Şekil 4.) ve Classification Report (Şekil 5.) gibi metrikler kullanılmıştır.
+Eğitim süreci boyunca DenseNet121, ResNet50 ve Xception modellerinin performansındaki gelişim, eğitim ve doğrulama aşamasındaki doğruluk grafiği (Şekil 2.) ve kayıp değerlerinin (Şekil 3.) epochlara göre değişimi üzerinden titizlikle incelenmiştir. Grafiklerde epochlar ilerledikçe doğruluk değerlerinin istikrarlı bir şekilde arttığı, kayıp (hataların miktarı) değerlerinin ise optimize edilerek azaldığı gözlemlenmiştir. Eğitim ve doğrulama eğrilerinin birbirine paralel ve yakın biçimde ilerlemesi, uygulanan veri çoğaltma, dropout ve regülarizasyon tekniklerinin amacına ulaştığını ve modellerin aşırı öğrenme (overfitting) yapmadan sağlıklı bir şekilde öğrendiğini doğrulamıştır. Bu grafiklerin sağladığı anlık takip imkanı sayesinde, eğitim süreçleri optimum noktada tamamlanmıştır.
+Test aşamasında ise sistemin genel sınıflandırma başarımı, daha önce hiç görülmemiş test verileri üzerinde kapsamlı metrikler ile değerlendirilmiş ve elde edilen sonuçlar raporlanmıştır. Karışıklık Matrisi (Şekil 4.) incelendiginde; önerilen topluluk (ensemble) modelinin Doğru Pozitif (kanserli dokuyu doğru teşhis etme) ve Doğru Negatif (sağlıklı dokuyu doğru teşhis etme) sayılarını maksimize ettiği görülmüştür. Tıbbi teşhis süreçlerinde hayati önem taşıyan Yanlış Negatif (kanserli hastayı gözden kaçırma) oranları ise en düşük seviyeye indirilmiştir.
+Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kaldığı kör noktalar topluluk yapısı sayesinde kapatılmıştır. Modellerin sınıf bazındaki Kesinlik (Precision) ve Duyarlılık (Recall) dengesini en objektif şekilde özetleyen Macro F1-Skoru ve veri dağılımını gözeten Weighted F1-Skoru (Şekil 4.) değerleri, önerilen ensemble modelde en yüksek başarı seviyesine ulaşmıştır. Elde edilen tüm bu sayısal ve görsel veriler, medyan ve CLAHE filtreleriyle desteklenmiş üçlü ensemble modelin, akciğer kanseri tespitinde son derece yüksek doğrulukta, güvenilir ve klinik karar destek süreçlerine uygun bir bilgisayar destekli tanı aracı olduğunu kanıtlamıştır.
+
+ # Görseller 
+ 
+
 

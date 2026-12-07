@@ -178,7 +178,6 @@ Genel Denge (F1-Score): Her iki sınıfın da F1 skoru 0.88'dir. Bu değer, mode
 Genel  Doğruluk (Accuracy): Test verisi üzerinde %90 gibi oldukça yüksek bir başarı yakalamış.  Tümörlü (Tumorous) Sınıfı: Gerçek kanserli vakaların %89'unu doğru tespit etmiş (Recall: 0.89) ve "tümörlü" dediği vakaların %91'i gerçekten kanserli çıkmış (Precision: 0.91).Sağlıklı (Healthy) Sınıfı: Sağlıklı görüntüleri yakalamadaki başarısı daha da yüksek, %91 (Recall: 0.91).
 F1-Skoru: Hem tümörlü hem de sağlıklı sınıfında 0.90 gibi gayet dengeli ve yüksek bir skor elde etmiş.
 # Xception Confusion Matrix
-# Xception Confusion Matrix
 ![Xception Confusion Matrix](Xception%20Confusion%20Matrix.png)
 Eğitim Performansı (Doğruluk ve Kayıp Grafikleri): Modelin eğitim (mavi) ve doğrulama (turuncu) eğrileri birbirine oldukça yakın ve paralel bir şekilde ilerlemektedir. Bu durum, modelin başarılı bir şekilde eğitildiğini ve ciddi bir aşırı öğrenme (overfitting) sorunu yaşamadığını gösterir.
  Karmaşıklık Matrisi (Confusion Matrix): Model, 400 test görüntüsünden 187 sağlıklı görüntüyü doğru, 164 tümörlü görüntüyü doğru sınıflandırmıştır. 13 sağlıklı görüntüyü hatalı olarak tümörlü, 36 tümörlü görüntüyü ise hatalı olarak sağlıklı şeklinde etiketlemiştir.

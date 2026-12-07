@@ -137,6 +137,7 @@ Classification Report (Şekil 5.) verilerine göre; tekil modellerin zayıf kald
 
 # ENSEMBLE MODEL MİMARİSİ Görsel
 ![Ensemble Model Mimarisi](ensemble%20model%20mimarisi.png)
+
 # DenseNet121 Karışıklık matrisi ile F1 Skoru Görsel
 ![DenseNet121 Karışıklık Matrisi ile F1 Skoru](DenseNet121%20Kar%C4%B1%C5%9F%C4%B1kl%C4%B1k%20Matrisi%20ile%20F1%20Skoru%20.png)
 Sağlıklı Tespiti: Model, 200 sağlıklı görüntünün 193 tanesini doğru bilerek oldukça yüksek bir başarı sergilemiştir.

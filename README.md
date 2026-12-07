@@ -148,4 +148,5 @@ Hatalı Tahminler: 7 sağlıklı görüntüyü yanlışlıkla tümörlü; 36 tü
 
 # Classification Report
 Classification report, sınıflandırma modelinin performansını detaylı bir şekilde değerlendirmek için kullanılır. Her sınıf için precision (kesinlik), recall (duyarlılık), F1-score ve destek (örnek sayısı) gibi metrikleri sunar. Precision, modelin doğru tahmin ettiği örnek oranını; recall, gerçek sınıfa ait örneklerden kaçını doğru yakaladığını gösterir. F1-score ise bu iki metriğin dengeli bir birleşimidir. Bu rapor, modelin hangi sınıflarda başarılı, hangi sınıflarda zayıf olduğunu net şekilde ortaya koyar ve geliştirme için yol gösterir. Genel doğruluktan daha kapsamlı bir performans analizi sağlar.
-
+# DenseNet121 Classification Report Görsel
+![DenseNet121 Classification Report](DenseNet121%20Classification%20Report.png)

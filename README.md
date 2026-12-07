@@ -173,4 +173,5 @@ Genel Doğruluk (Accuracy): Toplam 400 test görüntüsünün %88'i model taraf�
 Tümörlü (Tumorous) Sınıfı: Model, gerçek tümörlü vakaların %86'sını doğru bir şekilde bulabilmiş (Recall: 0.86) ve "tümörlü" olarak tahmin ettiği vakaların %90'ı gerçekten tümörlü çıkmıştır (Precision: 0.90).
 Sağlıklı (Healthy) Sınıfı: Gerçek sağlıklı görüntülerin %91'ini başarıyla tespit etmiş (Recall: 0.91) ve "sağlıklı" tahmini yaptığı vakaların %86'sında haklı çıkmıştır (Precision: 0.86).
 Genel Denge (F1-Score): Her iki sınıfın da F1 skoru 0.88'dir. Bu değer, modelin sınıflar arasında ayrımcılık yapmadığını, her iki durumu da tespit etmede dengeli ve oldukça başarılı bir şekilde çalıştığını gösterir.
+# Xception Grafik ve Sonuçları
 

@@ -182,4 +182,7 @@ F1-Skoru: Hem tümörlü hem de sağlıklı sınıfında 0.90 gibi gayet dengeli
 Eğitim Performansı (Doğruluk ve Kayıp Grafikleri): Modelin eğitim (mavi) ve doğrulama (turuncu) eğrileri birbirine oldukça yakın ve paralel bir şekilde ilerlemektedir. Bu durum, modelin başarılı bir şekilde eğitildiğini ve ciddi bir aşırı öğrenme (overfitting) sorunu yaşamadığını gösterir.
  Karmaşıklık Matrisi (Confusion Matrix): Model, 400 test görüntüsünden 187 sağlıklı görüntüyü doğru, 164 tümörlü görüntüyü doğru sınıflandırmıştır. 13 sağlıklı görüntüyü hatalı olarak tümörlü, 36 tümörlü görüntüyü ise hatalı olarak sağlıklı şeklinde etiketlemiştir.
   Sınıflandırma Raporu (Classification Report): Modelin genel doğruluk oranı %88 olarak hesaplanmıştır. Sağlıklı sınıfı için 0.88, tümörlü sınıfı için de 0.88 F1-skoru elde edilmiştir. Bu sonuçlar, modelin hem sağlıklı hem de tümörlü dokuları tespit etmede oldukça dengeli ve başarılı bir performans sergilediğini ortaya koyar.
+ # Xception Classification Report 
+ 
+  
 

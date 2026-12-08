@@ -761,6 +761,39 @@ Hata Payı: Sadece 9 sağlıklı görüntüyü hatalı olarak tümörlü, 33 tü
 Bu çalışmada, akciğer kanserinin erken ve doğru teşhislerine yönelik, ön işleme teknikleri ile zenginleştirilmiş ve üç farklı derin öğrenme mimarisinin (DenseNet121, ResNet50, Xception) birleştirildiği bütünleşik bir "Topluluk (Ensemble)" modeli önerilmiş ve başarıyla uygulanmıştır.Tartışma Çalışma süresince elde edilen bulgular, tıbbi görüntü işlemede sadece model mimarisinin değil, verinin modele sunulma biçiminin de kritik bir rol oynadığını göstermektedir. Ham görüntülere uygulanan Medyan filtresi ve CLAHE algoritması, görüntüdeki gürültüleri azaltarak tümörlü dokunun ayırt edilebilirliğini önemli ölçüde artırmıştır.Bireysel modeller bazında yapılan değerlendirmelerde; Xception mimarisi derinlemesine ayrılabilir evrişim katmanları sayesinde en istikrarlı performansı sergilerken, DenseNet121 mimarisi ise yoğun bağlantı yapısıyla ince doku detaylarını yakalamada avantaj sağlamıştır. Ancak her bir modelin kendi içinde bazı zor örneklerde yanıldığı gözlemlenmiştir. Önerilen "Topluluk (Ensemble)" yapısı, bu zayıflıkları gidermek için devreye girmiş ve "Soft Voting" mekanizması ile modellerin ortak kararlarını harmanlayarak test seti üzerinde %90 gibi yüksek bir genel doğruluk oranına ulaşmıştır. Bu sonuç, topluluk öğrenmesi yaklaşımlarının tıbbi görüntülemede tekil modellere göre daha güvenilir ve klinik karar destek süreçlerine daha uygun bir yapı sunduğunu desteklemektedir.
 Sonuç olarak yapılan analizler ve elde edilen metrikler (Doğruluk: %90, Tümörlü Sınıf için Kesinlik: 0.95, Duyarlılık: 0.83) ışığında, geliştirilen sistemin akciğer kanseri tespiti konusunda uzman hekimler için güçlü bir karar destek aracı olma potansiyeli taşıdığı kanıtlanmıştır. Eğitim ve doğrulama süreçlerinde görülen paralellik, modelin veriyi başarılı bir şekilde öğrendiğini ve aşırı öğrenme (overfitting) gibi olumsuz durumlardan başarıyla kaçındığını doğrulanmıştır.
 Özetle, medyan ve CLAHE filtreleriyle optimize edilmiş verilerin, DenseNet121, ResNet50 ve Xception mimarileriyle hibrit bir şekilde işlenmesi, hem sağlıklı hem de kanserli dokuların tespitinde yüksek doğruluk ve düşük hata payı sağlamıştır. Gelecek çalışmalarda, daha geniş ve farklı cihazlardan gelen görüntüleri içeren veri setleri ile modelin genelleme yeteneğinin daha da güçlendirilmesi ve gerçek zamanlı klinik uygulamalara entegrasyonu hedeflenmektedir.
+
+# 1. Çevresel Etki ve Sürdürülebilirlik
+Bu proje, akciğer kanserinin erken teşhisine katkı sağlayabilecek yapay zekâ tabanlı bir
+sınıflandırma yaklaşımı sunmaktadır. Mikrodalga görüntüleme teknolojisinin
+kullanılması, geleneksel görüntüleme yöntemlerine alternatif olabilecek araştırmalar
+açısından önem taşımaktadır. Geliştirilen sistemin dijital ortamda çalışması, fiziksel sarf
+malzemesi ihtiyacını ve basılı doküman kullanımını azaltmaktadır.
+Görüntü işleme ve derin öğrenme işlemlerinde bilgisayar kaynaklarının kullanılması
+elektrik enerjisi tüketimine neden olmaktadır. Bu nedenle model eğitim süreçlerinin
+optimize edilmesi, gereksiz hesaplamaların azaltılması ve mevcut veri setlerinin verimli
+kullanılması sürdürülebilirlik açısından önemlidir. Ayrıca DenseNet121, Xception ve
+ResNet50V2 modellerinin Soft Voting yöntemiyle birleştirilmesi, sınıflandırma
+performansını değerlendirmeye yönelik bir yaklaşım sunmaktadır. Gelecekte daha
+düşük hesaplama maliyetine sahip modellerin geliştirilmesiyle sistemin enerji
+verimliliğinin artırılması hedeflenebilir.
+
+
+
+# 2. Etik ve Ekonomik Boyut
+Bu projede kullanılan akciğer kanseri veri setinin etik kurallara uygun şekilde
+değerlendirilmesi ve hasta bilgilerinin gizliliğinin korunması temel ilkeler arasında yer
+almaktadır. Çalışmada elde edilen sınıflandırma sonuçları araştırma ve akademik
+değerlendirme amacı taşımaktadır. Geliştirilen sistem, uzman hekim kararının yerine
+geçmemekte ve tek başına tanı koyma amacıyla kullanılmamaktadır. Yanlış pozitif ve
+yanlış negatif sınıflandırma ihtimalleri bulunduğundan, sonuçların tıbbi açıdan uzman
+değerlendirmesiyle ele alınması gerekmektedir.
+Ekonomik açıdan değerlendirildiğinde, açık kaynaklı yazılım araçlarının ve mevcut
+derin öğrenme kütüphanelerinin kullanılması geliştirme maliyetlerini azaltmaktadır.
+GNU Octave gibi erişilebilir yazılım ortamlarının kullanılması, lisans maliyetlerinin
+sınırlandırılmasına katkı sağlayabilir. Bununla birlikte model eğitimi ve test
+süreçlerinde kullanılan donanım kaynakları belirli maliyetler oluşturmaktadır. Projenin
+ilerleyen aşamalarda optimize edilmesi ve daha düşük donanım gereksinimleriyle
+çalışabilecek hâle getirilmesi, ekonomik açıdan uygulanabilirliğini artırabilir.
 # REFERANSLAR
 Rahane, W., Dalvi, H., Magar, Y., Kalane, A., & Jondhale, S. (2018, March). Lung cancer detection using image processing and machine learning healthcare. In 2018 International conference on current trends towards converging technologies (ICCTCT) (pp. 1-5). IEEE.
 Asuntha, A., & Srinivasan, A. (2020). Deep learning for lung Cancer detection and classification. Multimedia Tools and Applications, 79(11), 7731-7762.

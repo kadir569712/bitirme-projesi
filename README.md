@@ -802,6 +802,30 @@ Duklan, N., Kumar, S., Maheshwari, H., Singh, R., Sharma, S. D., & Swami, S. (20
 Sumon, R. I., Mazumdar, M. A. I., Uddin, S. M. I., & Kim, H. C. (2024, July). Exploring deep learning and machine learning techniques for histopathological image classification in lung cancer diagnosis. In 2024 International Conference on Electrical, Computer and Energy Technologies (ICECET (pp. 1-6). IEEE.
 Iqball, T., & Wani, M. A. (2023). Weighted ensemble model for image classification. International Journal of Information Technology, 15(2), 557-564.
 
+# EKLER 
+
+EK-1: Veri Setinden Örnek Görüntüler
+•	Akciğer kanseri veri setinden örnek görüntüler.
+•	Kullanılan sınıflara ait örnekler.
+EK-2: Görüntü Ön İşleme Aşamaları
+•	Orijinal görüntü.
+•	Medyan filtre uygulanmış görüntü.
+•	CLAHE uygulanmış görüntü.
+•	Ön işleme öncesi ve sonrası karşılaştırmalar.
+EK-3: Kullanılan Derin Öğrenme Modelleri
+•	DenseNet121 modelinin mimari bilgileri.
+•	Xception modelinin mimari bilgileri.
+•	ResNet50V2 modelinin mimari bilgileri.
+EK-4: Soft Voting Ensemble Uygulaması
+•	Üç modelin tahminlerinin birleştirilmesini gösteren şema.
+•	Soft Voting yönteminin matematiksel ifadesi.
+EK-5: Model Eğitim ve Test Sonuçları
+•	Eğitim ve doğrulama doğruluk grafikleri.
+•	Kayıp (Loss) grafikleri.
+•	Confusion Matrix sonuçları.
+•	Classification Report sonuçları.
+
+
 
   
 

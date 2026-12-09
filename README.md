@@ -11,10 +11,11 @@ Sonuç, projemizin odaklandığı problemler; akciğer görüntülerindeki kanse
 
 ## Veri Seti ve Kullanılan Araçlar
 
-| Veri seti | Görüntü türü | Kaynak ve kullanım izni | Örnek sayısı | Hasta sayısı | Kütüphane ve sürümü |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| GNU Octave Microwave Imaging Lung Cancer Dataset (`anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset`, arşiv: `mw_lung_dataset.zip`) | Mikrodalga Görüntüleme | Kaynak: `anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset` (`mw_lung_dataset.zip`); Kullanım izni / Lisans: `unknown` | Toplam 4.000 görüntü (`healthy`: 2.000 [Train: 1.600, Val: 200, Test: 200]; `tumorous`: 2.000 [Train: 1.600, Val: 200, Test: 200]) | Veri seti dokümantasyonunda/raporunda açıkça belirtilmemiştir; GNU Octave mikrodalga görüntüleme örnekleri temel alınmaktadır. | TensorFlow (`___`) |
+# Veri Seti ve Kullanılan Kütüphaneler
 
+| Veri Seti | Görüntü Türü | Kaynak ve Kullanım İzni | Örnek Sayısı | Hasta Sayısı | Kütüphane ve Sürümü |
+|---|---|---|---|---|---|
+| MW Lung Dataset | Mikrodalga Görüntüleme | Bilinmiyor | Belirtilmedi | Belirtilmedi | TensorFlow, Keras, OpenCV, NumPy, Matplotlib, Seaborn, Scikit-learn (Sürümler doğrulanacak) |
 
 # MİMARİ YAPILAR VE ORTAK SINIFLANDIRMA KATMANLARI
 

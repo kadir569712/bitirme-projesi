@@ -15,7 +15,7 @@ Sonuç, projemizin odaklandığı problemler; akciğer görüntülerindeki kanse
 
 | Veri Seti | Görüntü Türü | Kaynak ve Kullanım İzni | Örnek Sayısı | Hasta Sayısı | Kütüphane ve Sürümü |
 |---|---|---|---|---|---|
-| MW Lung Dataset | Mikrodalga Görüntüleme | Bilinmiyor | 4000 | Test edilecek | TensorFlow, Keras, OpenCV, NumPy, Matplotlib, Seaborn, Scikit-learn (Sürümler doğrulanacak) |
+| MW Lung Dataset | Mikrodalga Görüntüleme | Bilinmiyor | 4000 | Test edilecek | TensorFlow, Keras, OpenCV, NumPy, Matplotlib, Seaborn, Scikit-learn |
 
 # MİMARİ YAPILAR VE ORTAK SINIFLANDIRMA KATMANLARI
 
